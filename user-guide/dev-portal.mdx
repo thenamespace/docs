@@ -20,7 +20,7 @@ Creating, editing, and deleting offchain subnames and their records is free. The
 
 ## Configure the resolver
 
-Point the parent ENS name at the Namespace Hybrid Resolver so its subnames resolve. This takes an onchain transaction and gas fees. If the **Resolution** tab already shows **Resolver set and configured** with **Done**, skip this section.
+Point the parent ENS name at the Namespace Hybrid Resolver so its subnames resolve. This takes an onchain transaction and gas fees. Skip this section if the **Resolution** tab already shows **Done**.
 
 <Tip>
   If you upgrade an ENSv1 name to ENSv2, the upgrade resets its resolver. Run these steps again afterwards. See [Namespace ENSv2 migration](/overview/ensv2#what-happens-if-i-upgrade-my-name-to-ensv2).
@@ -31,30 +31,32 @@ Point the parent ENS name at the Namespace Hybrid Resolver so its subnames resol
     Connect the wallet that owns the ENS name. Open **Offchain subnames** in the sidebar, select the name, and open **Resolution**.
   </Step>
 
-  <Step title="Migrate from the old resolver">
-    Skip this step if you don't see an **Old resolver version** warning.
-
-    Names set up with the previous Namespace resolver show the warning above **Resolver set and configured**. Their subnames keep resolving until the ENSv2 migration, but the old resolver doesn't support ENSv2. Click **Migrate** to switch to the current resolver.
+  <Step title="Set the resolver">
+    Click **Set resolver** and confirm in your wallet. If the name used an earlier Namespace resolver, the button reads **Update resolver**.
 
     <Frame>
-      <img src="/assets/offchain/resolver-configured.webp" alt="Resolution tab for alias.eth with the Old resolver version warning and a Resolver set and configured step with a Migrate button" />
-    </Frame>
-  </Step>
-
-  <Step title="Update the resolver">
-    Click **Update resolver** and confirm in your wallet. The button reads **Set resolver** if the name uses a resolver from outside Namespace, or none.
-
-    <Frame>
-      <img src="/assets/offchain/update-resolver.webp" alt="Resolution tab with the Old resolver version warning and step 1, Update resolver, with the Update resolver button" />
+      <img src="/assets/offchain/update-resolver.webp" alt="Resolution tab with the Resolver update required warning and the Update resolver button" />
     </Frame>
 
-    If the current resolver holds records, such as an address or avatar, the app lists them under **Transfer records** and copies them to the new resolver by default. Some wallets need a separate transaction for the copy. The step shows how many transactions it takes.
+    If the current resolver holds records, such as an address or avatar, the app copies them to the new resolver by default. Some wallets need a separate transaction for the copy.
   </Step>
 
   <Step title="Check the status">
-    After the transaction confirms, the step reads **Resolver set and configured** with **Done**. If it reads **Enable offchain resolution**, click **Enable** and confirm in your wallet.
+    After the transaction confirms, the step shows a check mark. If it asks you to enable offchain resolution, click **Enable** and confirm in your wallet.
+
+    <Frame>
+      <img src="/assets/offchain/resolver-configured.webp" alt="Resolution setup completed with the resolver steps marked done" />
+    </Frame>
   </Step>
 </Steps>
+
+### Migrate from the old resolver
+
+If the **Resolution** tab shows **Old resolver version**, the name uses the previous Namespace resolver. Its subnames still resolve, but that resolver doesn't support ENSv2. Click **Migrate**, then **Update resolver**, and confirm in your wallet.
+
+<Frame>
+  <img src="/assets/offchain/migrate-resolver.webp" alt="Resolution tab for alias.eth with the Old resolver version warning and a Resolver set and configured step with a Migrate button" />
+</Frame>
 
 ## Create and manage subnames
 
