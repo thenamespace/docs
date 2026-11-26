@@ -13,6 +13,10 @@ This guide makes your in-app usernames universal, so `happy` in your app becomes
 
 Your users don't sign up, mint or move anything. Every valid username you've issued works as soon as the resolver is set.
 
+<Card title="AI Skill available" icon="robot" href="/developer-guide/skills#universal-usernames-skill" horizontal>
+  Install the Universal Usernames skill so your AI coding agent can build the endpoint from your codebase.
+</Card>
+
 <Card title="How Universal Usernames work" icon="globe" href="/overview/universal-usernames">
   Why it works, and what it changes for your users.
 </Card>
@@ -20,14 +24,6 @@ Your users don't sign up, mint or move anything. Every valid username you've iss
 ## Step 1: Build the API endpoint
 
 The endpoint takes a username, reads that user from wherever your usernames live, such as a database, an API or a registry contract, and returns their public profile.
-
-<Tip>
-  To have an AI coding agent build the endpoint in your codebase, install the [Universal Usernames skill](/developer-guide/skills#universal-usernames-skill):
-
-  ```bash
-  npx skills add thenamespace/skills -s universal-usernames
-  ```
-</Tip>
 
 ### Request
 
@@ -139,7 +135,7 @@ Each key in `addresses` is a coin type, written as a decimal string. It tells wa
 | Chain | Key | Why |
 | --- | --- | --- |
 | Every EVM chain (default) | `2147483648` | `0x80000000` in decimal, the ENS default EVM coin type |
-| Ethereum mainnet | `60` | The [SLIP-44](https://github.com/satoshilabs/slips/blob/master/slip-0044.md) number for ETH |
+| Ethereum mainnet | `60` | The [SLIP-44](https://github.com/satoshilabs/slips/blob/master/slip-0044.md) number for ETH. Only for a mainnet address that differs from the default |
 | Base | `2147492101` | `0x80000000` plus Base's chain ID, `8453` |
 | Bitcoin | `0` | SLIP-44 |
 | Solana | `501` | SLIP-44 |
@@ -155,36 +151,57 @@ Send plain address strings, not encoded bytes. EVM addresses go in checksum form
 A Next.js route, deployed at your base URL. Swap the database call for your own lookup.
 
 ```ts app/[username]/route.ts
-import { getAddress } from 'viem';
+import { createHash, timingSafeEqual } from 'node:crypto';
+import { getAddress, isAddress } from 'viem';
 import { db } from '@/lib/db';
+import { toEnsLabel } from '@/lib/ens'; // the function from Usernames above
+
+// Compares hashes, so the check takes the same time whatever the header holds.
+function hasValidToken(request: Request, token: string) {
+  const digest = (value: string) => createHash('sha256').update(value).digest();
+  const auth = request.headers.get('authorization') ?? '';
+  return timingSafeEqual(digest(auth), digest(`Bearer ${token}`));
+}
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ username: string }> },
 ) {
   const token = process.env.ENS_ADAPTER_TOKEN;
-  const auth = request.headers.get('authorization');
-  if (!token || auth !== `Bearer ${token}`) {
+  if (!token || !hasValidToken(request, token)) {
     return new Response(null, { status: 401 });
   }
 
   const { username } = await params;
-  // ensLabel is the normalized copy from toEnsLabel.
-  const user = await db.user.findUnique({ where: { ensLabel: username } });
-  if (!user || !user.isPublic) {
+  // Wallets only send normalized labels, so anything else can't be a user.
+  if (toEnsLabel(username) !== username) {
     return new Response(null, { status: 404 });
   }
 
-  const texts: Record<string, string> = {};
-  if (user.displayName) texts.name = texts.alias = user.displayName;
-  if (user.avatarUrl) texts.avatar = user.avatarUrl;
+  try {
+    // ensLabel is the normalized copy from toEnsLabel.
+    const user = await db.user.findUnique({ where: { ensLabel: username } });
+    if (!user || !user.isPublic) {
+      return new Response(null, { status: 404 });
+    }
 
-  const addresses: Record<string, string> = {};
-  if (user.walletAddress) {
-    addresses['2147483648'] = getAddress(user.walletAddress);
+    const texts: Record<string, string> = {};
+    if (user.displayName) texts.name = texts.alias = user.displayName;
+    if (user.avatarUrl) texts.avatar = user.avatarUrl;
+
+    // Strict isAddress drops a mixed-case address with a bad checksum
+    // instead of letting getAddress throw and fail the whole lookup.
+    const addresses: Record<string, string> = {};
+    if (user.walletAddress && isAddress(user.walletAddress)) {
+      addresses['2147483648'] = getAddress(user.walletAddress);
+    }
+
+    return Response.json({ version: 1, username, texts, addresses });
+  } catch (error) {
+    // A failed lookup is a 500, never a 404: 404 tells wallets the name doesn't exist.
+    console.error('Profile lookup failed', { username, error });
+    return new Response(null, { status: 500 });
   }
-
-  return Response.json({ version: 1, username, texts, addresses });
 }
 ```
 
@@ -240,7 +257,6 @@ Your endpoint decides where payments to your users go, so treat it like a paymen
 
 - **Use a bearer token** so nobody else can call your endpoint.
 - **Return `404` for private, suspended or deleted accounts.** Anyone can guess a username and look it up.
-- **Serve only addresses the user has proven they control**, for example by signing a message.
 - **Don't reassign a released username right away.** Payments meant for the old user would go to the new one.
 - **Protect the wallet that owns `brand.eth`** with a hardware wallet or multisig. Whoever controls it can redirect every username.
 
