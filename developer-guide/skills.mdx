@@ -33,6 +33,7 @@ npx skills add thenamespace/skills -s offchain-ens-subname-sdk
 | Resolve ENS profiles and addresses over HTTP | `resolvio` |
 | Add React components for ENS registration, records, or subnames | `ens-components` |
 | Upload, update, or delete ENS avatar and header images | `avatar-sdk` |
+| Build the profile endpoint for Universal Usernames | `universal-usernames` |
 
 ### ENS skill
 
@@ -89,6 +90,16 @@ The `avatar-sdk` skill covers uploading, updating, and deleting ENS avatar and h
 ```bash
 npx skills add thenamespace/skills -s avatar-sdk
 ```
+
+### Universal Usernames skill
+
+The `universal-usernames` skill helps your agent build the profile endpoint behind [Universal Usernames](/developer-guide/guide/universal-usernames), so your app's existing usernames resolve as ENS subnames. It reads your codebase first, then covers ENSIP-15 username normalization, the profile response, text records, coin types, contenthash, bearer-token auth and response times. It includes a single-file Cloudflare Worker example.
+
+```bash
+npx skills add thenamespace/skills -s universal-usernames
+```
+
+You need an ENS name you own. The example uses `viem` and `zod`.
 
 ## Legacy skills
 

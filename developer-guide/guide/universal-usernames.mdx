@@ -21,6 +21,14 @@ Your users don't sign up, mint or move anything. Every valid username you've iss
 
 The endpoint takes a username, reads that user from wherever your usernames live, such as a database, an API or a registry contract, and returns their public profile.
 
+<Tip>
+  To have an AI coding agent build the endpoint in your codebase, install the [Universal Usernames skill](/developer-guide/skills#universal-usernames-skill):
+
+  ```bash
+  npx skills add thenamespace/skills -s universal-usernames
+  ```
+</Tip>
+
 ### Request
 
 You choose a base URL, such as `https://api.brand.example`. Each lookup adds the username to the end of it:
