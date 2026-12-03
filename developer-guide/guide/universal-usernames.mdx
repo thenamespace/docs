@@ -13,15 +13,15 @@ This guide makes your in-app usernames universal, so `happy` in your app becomes
 
 Your users don't sign up, mint or move anything. Every valid username you've issued works as soon as the resolver is set.
 
-<Card title="AI Skill available" icon="robot" href="/developer-guide/skills#universal-usernames-skill" horizontal>
-  Install the Universal Usernames skill so your AI coding agent can build the endpoint from your codebase.
-</Card>
-
 <Card title="How Universal Usernames work" icon="globe" href="/overview/universal-usernames">
   Why it works, and what it changes for your users.
 </Card>
 
 ## Step 1: Build the API endpoint
+
+<Card title="AI Skill available" icon="robot" href="/developer-guide/skills#universal-usernames-skill" horizontal>
+  Install the Universal Usernames skill so your AI coding agent can build the endpoint from your codebase.
+</Card>
 
 The endpoint takes a username, reads that user from wherever your usernames live, such as a database, an API or a registry contract, and returns their public profile.
 
@@ -231,17 +231,17 @@ The test runs from your browser, so it shows **Blocked by CORS or unreachable** 
 
 ## Step 3: Set the resolver
 
-This is the step that makes your usernames live. Below your saved endpoint, the App walks you through up to three transactions:
+This is the step that makes your usernames live. Below your saved endpoint, the App walks you through it:
 
 <Steps>
   <Step title="Transfer records (optional)">
-    Copies the records `brand.eth` has today, such as its address and avatar, to the new resolver so they keep resolving.
+    Shown only if `brand.eth` already has a resolver. Copies the records it has today, such as its address and avatar, to the new resolver so they keep resolving.
   </Step>
-  <Step title="Set resolver">
-    Points `brand.eth` at the Namespace resolver.
+  <Step title="Turn on Universal Usernames">
+    Select **Turn on** and confirm in your wallet. This points `brand.eth` at the Namespace resolver and routes every subname to your endpoint. The step reads **Universal Usernames is live** when you're done.
   </Step>
-  <Step title="Enable Universal Usernames">
-    Routes every subname of `brand.eth` to your endpoint. The step reads **Resolver set and configured** when you're done.
+  <Step title="Check it's working">
+    Enter a username to look it up through ENS, the same way a wallet does.
   </Step>
 </Steps>
 
