@@ -217,13 +217,20 @@ The endpoint must use HTTPS with a valid certificate, return uncompressed `appli
   <Step title="Open Universal Usernames">
     Go to [Universal Usernames](https://app.namespace.ninja/universal-usernames), connect the wallet that owns `brand.eth` and select the name.
   </Step>
-  <Step title="Save the endpoint">
-    Enter your base URL and, if you use one, your bearer token. Select **Save endpoint**.
+  <Step title="Enter the endpoint">
+    Enter your base URL in **Endpoint URL** and, if you use one, your bearer token.
   </Step>
-  <Step title="Test a username">
+  <Step title="Test a username (optional)">
     Enter a username that exists in your app and select **Test username**. The App shows what your endpoint returned.
   </Step>
+  <Step title="Save the endpoint">
+    Select **Save endpoint**.
+  </Step>
 </Steps>
+
+<Frame>
+  <img src="/assets/universal-usernames/save-endpoint.webp" alt="Universal Usernames setup for tradepit.eth with the endpoint URL and bearer token filled in, and a passing test for the username happy" />
+</Frame>
 
 <Warning>
 The test runs from your browser, so it shows **Blocked by CORS or unreachable** unless your endpoint allows `https://app.namespace.ninja` (plus the `Authorization` header if you use a token). Real lookups don't come from a browser, so CORS doesn't affect resolution. You can skip the test.
@@ -245,8 +252,12 @@ This is the step that makes your usernames live. Below your saved endpoint, the 
   </Step>
 </Steps>
 
+<Frame>
+  <img src="/assets/universal-usernames/turn-on.webp" alt="Saved endpoint for tradepit.eth with the Turn on Universal Usernames step and its Turn on button" />
+</Frame>
+
 <Warning>
-A name serves one kind of subname at a time. If `brand.eth` already has offchain or L2 subnames, they stop resolving once you enable Universal Usernames.
+A name serves one kind of subname at a time. If `brand.eth` already has offchain or L2 subnames, they stop resolving once you turn on Universal Usernames.
 </Warning>
 
 That's it. `happy.brand.eth` now resolves outside your app, in any wallet or library that supports ENS, such as viem, ethers or wagmi.
