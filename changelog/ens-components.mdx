@@ -9,6 +9,19 @@ Release notes for [`@thenamespace/ens-components`](https://www.npmjs.com/package
 
 To move from 2.x to 3.x, follow [Upgrade to the latest version](/developer-guide/sdks/ens-components/upgrade).
 
+<Update label="December 16, 2026" description="v3.1.0">
+  - Added:
+    - **Robinhood Chain addresses** in the records editor. `EnsRecordsForm`, `SelectRecordsForm`, and `OffchainSubnameForm` can show and set them.
+    - A Robinhood Chain icon in `ChainIcon`.
+  - Changed:
+    - Requires `@thenamespace/offchain-manager` 1.2.0 or later, the first version that supports Robinhood Chain. If your app installs the Offchain SDK itself, update it too.
+</Update>
+
+<Update label="December 9, 2026" description="v3.0.1">
+  - Changed:
+    - Updated `@thenamespace/addresses` to 1.3.2, which points Sepolia at the current ENSv2 contracts. Mainnet addresses and the component API are unchanged.
+</Update>
+
 <Update label="October 28, 2026" description="v3.0.0">
   - Breaking:
     - **Onchain flows default to ENSv2.** `version` on `EnsNameRegistrationForm`, `NameRenewForm`, `EnsRecordsForm`, `SubnameMintForm`, and the `useENSResolver` hook defaults to `2`. Pass `version={1}` to `SubnameMintForm` for parents on an old Namespace listing. ENSv1 registration and renewal are retired.
