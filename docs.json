@@ -23,7 +23,8 @@
   },
   "integrations": {
     "posthog": {
-      "apiKey": "phc_m34ZAW7cLSFC3o4eipnrMG3GONeV40GXARnD3bJCap7"
+      "apiKey": "phc_AP6AoXNbccs3nMmRZDodLQjzSrKWzKwibQG9pkrwQXCB",
+      "apiHost": "https://t.namespace.ninja"
     }
   },
   "mcp": {
